@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Banana Bliss 🍌</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffbea;
+            color: #29261d;
+        }
+
+        /* Navigation */
+        nav {
+            background: #202719;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd43b;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .cart-btn {
+            background: #ffd43b;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 500px;
+            padding: 70px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #fff5b8, #fffbea);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #c39300;
+        }
+
+        .hero p {
+            color: #6f6b61;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            background: #29261d;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .banana-image {
+            font-size: 190px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        /* Products */
+        .products-section {
+            padding: 70px 8%;
+        }
+
+        .products-section h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #eee4c5;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background: #fff2a8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: #ffd43b;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* About */
+        .about {
+            padding: 70px 8%;
+            background: #202719;
+            color: white;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #ffd43b;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            color: #d8dacd;
+        }
+
+        /* Footer */
+        footer {
+            background: #151a10;
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Cart */
+        .cart {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            max-width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            padding: 25px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .cart.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .close-btn {
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .checkout {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #29261d;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: none;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .banana-image {
+                font-size: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">
+        🍌 Banana<span>Bliss</span>
+    </div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+
+        <button class="cart-btn" onclick="openCart()">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+    </div>
+</nav>
+
+
+<!-- Hero -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Good days start with
+            <span>bananas.</span>
+        </h1>
+
+        <p>
+            Fresh, naturally sweet bananas delivered directly
+            to your doorstep. Choose your perfect bunch today.
+        </p>
+
+        <button class="shop-btn"
+                onclick="document.getElementById('products').scrollIntoView()">
+            Shop Bananas →
+        </button>
+
+    </div>
+
+    <div class="banana-image">
+        🍌
+    </div>
+
+</section>
+
+
+<!-- Products -->
+<section class="products-section" id="products">
+
+    <h2>Our Bananas</h2>
+
+    <p class="subtitle">
+        Pick your perfect bunch.
+    </p>
+
+    <div class="products">
+
+        <!-- Product 1 -->
+        <div class="product">
+
+            <div class="product-image">
+                🍌
+            </div>
+
+            <div class="product-info">
+
+                <h3>Classic Bunch</h3>
+
+                <p>
+                    6 naturally sweet bananas.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        ₹89
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart('Classic Bunch',89)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 2 -->
+        <div class="product">
+
+            <div class="product-image">
+                🍌
+            </div>
+
+            <div class="product-info">
+
+                <h3>Snack Bunch</h3>
+
+                <p>
+                    4 perfectly snackable bananas.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        ₹69
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart('Snack Bunch',69)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 3 -->
+        <div class="product">
+
+            <div class="product-image">
+                🍌
+            </div>
+
+            <div class="product-info">
+
+                <h3>Family Bunch</h3>
+
+                <p>
+                    10 bananas for the whole family.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        ₹139
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart('Family Bunch',139)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 4 -->
+        <div class="product">
+
+            <div class="product-image">
+                🍌
+            </div>
+
+            <div class="product-info">
+
+                <h3>Green & Fresh</h3>
+
+                <p>
+                    8 bananas that ripen naturally at home.
+                </p>
+
+                <div class="product-bottom">
+
+                    <span class="price">
+                        ₹119
+                    </span>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart('Green & Fresh',119)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About -->
+<section class="about" id="about">
+
+    <h2>Why Banana Bliss?</h2>
+
+    <p>
+        We carefully select every bunch for freshness, taste and
+        texture. Our mission is simple — deliver better bananas
+        and make your day a little brighter.
+    </p>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    🍌 BananaBliss
+
+    <br><br>
+
+    Fresh bananas. Better days.
+
+    <br><br>
+
+    © 2026 Banana Bliss
+
+</footer>
+
+
+<!-- Shopping Cart -->
+<div class="cart" id="cart">
+
+    <div class="cart-header">
+
+        <h2>Your Cart</h2>
+
+        <button
+            class="close-btn"
+            onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+    <div id="cartItems">
+
+        <p>
+            Your cart is empty 🍌
+        </p>
+
+    </div>
+
+    <div class="total">
+
+        <span>Total</span>
+
+        <span>
+            ₹<span id="total">0</span>
+        </span>
+
+    </div>
+
+    <button
+        class="checkout"
+        onclick="checkout()">
+        Checkout →
+    </button>
+
+</div>
+
+
+<script>
+
+let cart = [];
+
+
+// Add product
+function addToCart(name, price) {
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    updateCart();
+
+    alert(name + " added to cart 🍌");
+}
+
+
+// Update cart
+function updateCart() {
+
+    document.getElementById("cartCount").innerText =
+        cart.length;
+
+    let container =
+        document.getElementById("cartItems");
+
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        container.innerHTML =
+            "<p>Your cart is empty 🍌</p>";
+
+    } else {
+
+        container.innerHTML = "";
+
+        cart.forEach(function(item, index) {
+
+            total += item.price;
+
+            container.innerHTML += `
+
+                <div class="cart-item">
+
+                    <span>
+                        🍌 ${item.name}
+                    </span>
+
+                    <span>
+                        ₹${item.price}
+
+                        <button
+                            onclick="removeItem(${index})">
+                            ❌
+                        </button>
+
+                    </span>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    document.getElementById("total").innerText =
+        total;
+}
+
+
+// Remove item
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+}
+
+
+// Open cart
+function openCart() {
+
+    document
+        .getElementById("cart")
+        .classList.add("open");
+
+}
+
+
+// Close cart
+function closeCart() {
+
+    document
+        .getElementById("cart")
+        .classList.remove("open");
+
+}
+
+
+// Checkout
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+    } else {
+
+        alert(
+            "Thank you for shopping with Banana Bliss! 🍌"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
