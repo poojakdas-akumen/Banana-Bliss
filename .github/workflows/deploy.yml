@@ -1,0 +1,67 @@
+
+name: Banana Bliss Static Website CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  test:
+    name: Validate Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists
+        run: test -f index.html
+
+      - name: Check HTML is not empty
+        run: test -s index.html
+
+      - name: Validate HTML basic content
+        run: |
+          grep -qi "<html" index.html
+          grep -qi "BananaBliss" index.html
+
+      - name: Website Validation Successful
+        run: echo "Website validation completed successfully"
+
+  deploy:
+    name: Deploy to Ubuntu VM
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.VM_SSH_KEY }}
+
+      - name: Add VM to known hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "${{ secrets.VM_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Deploy Website Files
+        run: |
+          rsync -avz --delete \
+            -e "ssh" \
+            index.html \
+            ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}:/var/www/banana-bliss/
+
+      - name: Verify Deployment
+        run: |
+          curl --fail http://${{ secrets.VM_HOST }}/health
+          curl --fail http://${{ secrets.VM_HOST }}/
